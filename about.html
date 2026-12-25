@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About Me</title>
     <style>
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
@@ -13,32 +15,100 @@
         margin: 0;
         min-height: 100vh;
         display: flex;
-        align-items: center;
+        flex-direction: column;
         justify-content: center;
-        padding: 2rem;
-        font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        line-height: 1.6;
+        align-items: center;
+        padding: 72px 24px 32px;
+        position: relative;
       }
 
-      main {
-        max-width: 42ch;
+      .top-nav {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        display: flex;
+        gap: 16px;
       }
 
-      h1 {
-        margin: 0 0 0.75rem;
+      .top-nav a {
+        text-decoration: none;
+        color: inherit;
+        padding-bottom: 2px;
+      }
+
+      .top-nav a:hover,
+      .top-nav a[aria-current="page"],
+      .top-nav a.is-active {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1.5px;
+      }
+
+      .about {
+        width: 100%;
+        max-width: 45ch;
         text-align: center;
       }
 
-      p {
+      .about-heading {
+        margin: 0 0 12px;
+        font-size: 1.125rem;
+        font-weight: 600;
+        line-height: 1.4;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .about-bio {
         margin: 0;
-        text-align: center;
+        font-size: 1.125rem;
+        line-height: 1.65;
       }
     </style>
   </head>
   <body>
-    <main>
-      <h1>About Me</h1>
-      <p>I’m a fourth-year Architecture undergraduate at Washington University in St. Louis with a minor in Design. My work centers on architectural history and ecological design—reinterpreting historical design languages in contemporary work while also creating spaces integrated with nature. Outside studio, I pursue furniture design and sculpture, and shoot photography in my free time.</p>
+    <nav class="top-nav" aria-label="Primary">
+      <a href="index.html">PORTFOLIO</a>
+      <a href="about.html">ABOUT ME</a>
+      <a href="contact/index.html">CONTACT</a>
+    </nav>
+
+    <main class="about">
+      <h1 class="about-heading">About Me</h1>
+      <p class="about-bio">
+        I’m a fourth-year Architecture undergraduate at Washington University in
+        St. Louis with a minor in Design. My work focuses on architectural
+        history and ecological design, reinterpreting historical design
+        languages in contemporary work while also creating spaces integrated
+        with nature. Outside studio, I pursue furniture design and sculpture,
+        and shoot photography in my free time.
+      </p>
     </main>
+
+    <script>
+      (() => {
+        const normalize = (pathname) => {
+          const clean = pathname.replace(/\/+$/, "").toLowerCase();
+          if (clean === "" || clean.endsWith("/index.html")) {
+            return clean.replace(/\/index\.html$/, "") || "/";
+          }
+          return clean;
+        };
+
+        const currentDir = normalize(window.location.pathname);
+
+        document.querySelectorAll(".top-nav a").forEach((link) => {
+          const linkPath = new URL(link.href, window.location.href).pathname;
+          const isActive = normalize(linkPath) === currentDir;
+
+          link.classList.toggle("is-active", isActive);
+          if (isActive) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      })();
+    </script>
   </body>
 </html>

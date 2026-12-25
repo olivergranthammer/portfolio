@@ -5,7 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Portfolio</title>
     <style>
-      * {
+      *,
+      *::before,
+      *::after {
         box-sizing: border-box;
       }
 
@@ -31,10 +33,15 @@
       .top-nav a {
         text-decoration: none;
         color: inherit;
+        padding-bottom: 2px;
       }
 
-      .top-nav a:hover {
+      .top-nav a:hover,
+      .top-nav a[aria-current="page"],
+      .top-nav a.is-active {
         text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1.5px;
       }
 
       .hero {
@@ -103,5 +110,31 @@
         <h2>ART</h2>
       </a>
     </main>
+
+    <script>
+      (() => {
+        const normalize = (pathname) => {
+          const clean = pathname.replace(/\/+$/, "").toLowerCase();
+          if (clean === "" || clean.endsWith("/index.html")) {
+            return clean.replace(/\/index\.html$/, "") || "/";
+          }
+          return clean;
+        };
+
+        const currentDir = normalize(window.location.pathname);
+
+        document.querySelectorAll(".top-nav a").forEach((link) => {
+          const linkPath = new URL(link.href, window.location.origin).pathname;
+          const isActive = normalize(linkPath) === currentDir;
+
+          link.classList.toggle("is-active", isActive);
+          if (isActive) {
+            link.setAttribute("aria-current", "page");
+          } else {
+            link.removeAttribute("aria-current");
+          }
+        });
+      })();
+    </script>
   </body>
 </html>
