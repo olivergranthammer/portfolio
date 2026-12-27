@@ -18,8 +18,10 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        padding: 72px 24px 32px;
+        padding: 88px 28px 64px;
         position: relative;
+        color: #000;
+        font-family: system-ui, -apple-system, sans-serif;
       }
 
       .top-nav {
@@ -46,7 +48,7 @@
 
       .hero {
         text-align: center;
-        margin-bottom: 36px;
+        margin-bottom: 52px;
       }
 
       .name {
@@ -57,7 +59,7 @@
       }
 
       .portfolio-label {
-        margin: 8px 0 0;
+        margin: 14px 0 0;
         font-size: 1.25rem;
         letter-spacing: 0.14em;
       }
@@ -66,21 +68,27 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        gap: 12px;
+        gap: 20px;
         text-align: center;
       }
 
       .portfolio-links a {
         text-decoration: none;
-        color: black;
+        color: #000;
+        padding: 4px 8px;
       }
 
       .portfolio-links h2 {
         margin: 0;
+        font-weight: 500;
+        letter-spacing: 0.06em;
       }
 
-      .portfolio-links a:hover h2 {
+      .portfolio-links a:hover h2,
+      .portfolio-links a:focus-visible h2 {
         text-decoration: underline;
+        text-underline-offset: 4px;
+        text-decoration-thickness: 1.5px;
       }
     </style>
   </head>

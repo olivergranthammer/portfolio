@@ -18,8 +18,10 @@
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        padding: 72px 24px 32px;
+        padding: 104px 32px 80px;
         position: relative;
+        color: #000;
+        font-family: system-ui, -apple-system, sans-serif;
       }
 
       .top-nav {
@@ -46,23 +48,37 @@
 
       .about {
         width: 100%;
-        max-width: 45ch;
+        max-width: 52ch;
         text-align: center;
       }
 
       .about-heading {
-        margin: 0 0 12px;
+        margin: 0 0 32px;
         font-size: 1.125rem;
         font-weight: 600;
         line-height: 1.4;
-        letter-spacing: 0.08em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
       }
 
       .about-bio {
         margin: 0;
         font-size: 1.125rem;
-        line-height: 1.65;
+        line-height: 1.9;
+      }
+
+      @media (max-width: 680px) {
+        body {
+          padding: 88px 24px 64px;
+        }
+
+        .about-heading {
+          margin-bottom: 24px;
+        }
+
+        .about-bio {
+          line-height: 1.8;
+        }
       }
     </style>
   </head>
