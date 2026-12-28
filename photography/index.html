@@ -1,519 +1,623 @@
+
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Photography</title>
-    <style>
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photography</title>
 
-      body {
-        margin: 0;
-        min-height: 100vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        padding: 72px 24px 64px;
-        position: relative;
-        background: #fff;
-        color: #000;
-        font-family: system-ui, -apple-system, sans-serif;
-      }
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
 
-      .top-nav {
-        position: fixed;
-        top: 16px;
-        left: 16px;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        z-index: 20;
-        background: #fff;
-      }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 72px 24px 64px;
+      position: relative;
+      background: #fff;
+      color: #000;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
 
-      .top-nav a {
-        text-decoration: none;
-        color: inherit;
-        padding: 4px 10px;
-        border: 1px solid transparent;
-      }
+    .top-nav {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 20;
+      background: #fff;
+    }
 
-      .top-nav a:hover,
-      .top-nav a:focus-visible {
-        border-color: currentColor;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-        text-decoration-thickness: 1.5px;
-      }
+    .top-nav a {
+      text-decoration: none;
+      color: inherit;
+      padding: 4px 10px;
+      border: 1px solid transparent;
+    }
 
-      .arch-page {
-        width: 100%;
-        max-width: 900px;
-      }
+    .top-nav a:hover,
+    .top-nav a:focus-visible {
+      border-color: currentColor;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1.5px;
+    }
 
-      .arch-heading {
-        margin: 0 0 40px;
-        font-size: 2rem;
-        font-weight: 600;
-        line-height: 1.3;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        text-align: center;
-      }
+    .arch-page {
+      width: 100%;
+      max-width: 900px;
+    }
 
-      .photo-sections {
-        display: flex;
-        flex-direction: column;
-        gap: 48px;
-      }
+    .arch-heading {
+      margin: 0 0 40px;
+      font-size: 2rem;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+    }
 
-      .photo-section {
-        padding: 16px;
-        border: 1px solid transparent;
-      }
+    .photo-sections {
+      display: flex;
+      flex-direction: column;
+      gap: 48px;
+    }
 
-      .photo-section__head {
-        margin-bottom: 16px;
-      }
+    .photo-section {
+      padding: 16px;
+      border: 1px solid transparent;
+    }
 
-      .photo-section__title {
-        margin: 0 0 4px;
-        font-size: 1.125rem;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
+    .photo-section__head {
+      margin-bottom: 16px;
+    }
 
-      .photo-section__desc {
-        margin: 0;
-        font-style: italic;
-        line-height: 1.55;
-        opacity: 0.85;
-      }
+    .photo-section__title {
+      margin: 0 0 4px;
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
 
-      .photo-rows {
-        display: flex;
-        flex-direction: column;
-        gap: 16px;
-      }
+    .photo-section__desc {
+      margin: 0;
+      font-style: italic;
+      line-height: 1.55;
+      opacity: 0.85;
+    }
 
-      /* Justified row: all items in a row share the exact same height with zero cropping */
+    .photo-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Keep images together in each row */
+    .photo-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 16px;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .photo-row--bts {
+      gap: 12px;
+    }
+
+    .photo-item {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 0 0 auto;
+    }
+
+    .photo-btn {
+      margin: 0;
+      padding: 0;
+      border: 1px solid transparent;
+      background: none;
+      cursor: zoom-in;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .photo-btn:hover,
+    .photo-btn:focus-visible {
+      border-color: #000;
+      outline: none;
+    }
+
+    .photo-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .photo-caption {
+      font-style: italic;
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.45;
+      opacity: 0.85;
+    }
+
+    .photo-row--bts .photo-caption {
+      font-size: 0.8125rem;
+    }
+
+    /* Zoom overlay */
+    .zoom-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.94);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+      z-index: 100;
+      cursor: zoom-out;
+    }
+
+    .zoom-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .zoom-card {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      margin: 0;
+      padding: 0;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      max-width: min(92vw, 1040px);
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      z-index: 101;
+      cursor: zoom-out;
+    }
+
+    .zoom-card[hidden] {
+      display: none;
+    }
+
+    .zoom-card img {
+      min-height: 0;
+      max-width: 100%;
+      max-height: calc(90vh - 44px);
+      object-fit: contain;
+      display: block;
+    }
+
+    .zoom-card figcaption {
+      font-size: 0.925rem;
+      line-height: 1.4;
+      text-align: center;
+      color: #000;
+      font-style: italic;
+    }
+
+    /* Mobile layout */
+    @media (max-width: 680px) {
       .photo-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 16px;
-        align-items: flex-start;
-      }
-
-      .photo-row--bts {
-        gap: 12px;
+        flex-direction: column;
+        flex-wrap: nowrap;
       }
 
       .photo-item {
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        flex: 0 0 auto;
+        width: 100% !important;
       }
 
       .photo-btn {
-        margin: 0;
-        padding: 0;
-        border: 1px solid transparent;
-        background: none;
-        cursor: zoom-in;
-        display: block;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-      }
-
-      .photo-btn:hover,
-      .photo-btn:focus-visible {
-        border-color: #000;
-        outline: none;
+        height: auto !important;
       }
 
       .photo-btn img {
         width: 100%;
-        height: 100%;
-        object-fit: contain;
-        display: block;
+        height: auto;
       }
+    }
+  </style>
+</head>
 
-      .photo-caption {
-        font-style: italic;
-        margin: 0;
-        font-size: 0.875rem;
-        line-height: 1.45;
-        opacity: 0.85;
-      }
+<body>
+  <nav class="top-nav" aria-label="Primary">
+    <a href="../index.html">HOME</a>
+  </nav>
 
-      .photo-row--bts .photo-caption {
-        font-size: 0.8125rem;
-      }
+  <main class="arch-page">
+    <h1 class="arch-heading">Photography</h1>
+    <div class="photo-sections" id="photoSections"></div>
+  </main>
 
-      /* Center-and-enlarge overlay (frameless image + caption) */
-      .zoom-backdrop {
-        position: fixed;
-        inset: 0;
-        background: rgba(255, 255, 255, 0.94);
-        opacity: 0;
-        visibility: hidden;
-        transition: opacity 0.22s ease, visibility 0.22s ease;
-        z-index: 100;
-        cursor: zoom-out;
-      }
+  <div class="zoom-backdrop" id="zoomBackdrop" aria-hidden="true"></div>
 
-      .zoom-backdrop.is-open {
-        opacity: 1;
-        visibility: visible;
-      }
+  <figure class="zoom-card" id="zoomCard" role="dialog" aria-modal="true" hidden>
+    <img id="zoomImg" src="" alt="" />
+    <figcaption id="zoomCaption"></figcaption>
+  </figure>
 
-      .zoom-card {
-        position: fixed;
-        left: 50%;
-        top: 50%;
-        transform: translate(-50%, -50%);
-        margin: 0;
-        padding: 0;
-        background: transparent;
-        border: none;
-        box-shadow: none;
-        max-width: min(92vw, 1040px);
-        max-height: 90vh;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 10px;
-        z-index: 101;
-        cursor: zoom-out;
-      }
-
-      .zoom-card[hidden] {
-        display: none;
-      }
-
-      .zoom-card img {
-        min-height: 0;
-        max-width: 100%;
-        max-height: calc(90vh - 44px);
-        object-fit: contain;
-        display: block;
-      }
-
-      .zoom-card figcaption {
-        font-size: 0.925rem;
-        line-height: 1.4;
-        text-align: center;
-        color: #000;
-        font-style: italic;
-      }
-
-      @media (max-width: 680px) {
-        .photo-row {
-          flex-direction: column;
-        }
-
-        .photo-item {
-          width: 100% !important;
-        }
-
-        .photo-btn {
-          height: auto !important;
-        }
-
-        .photo-btn img {
-          width: 100%;
-          height: auto;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <nav class="top-nav" aria-label="Primary">
-      <a href="../index.html">HOME</a>
-    </nav>
-    <main class="arch-page">
-      <h1 class="arch-heading">Photography</h1>
-      <div class="photo-sections" id="photoSections"></div>
-    </main>
-
-    <div class="zoom-backdrop" id="zoomBackdrop" aria-hidden="true"></div>
-    <figure class="zoom-card" id="zoomCard" role="dialog" aria-modal="true" hidden>
-      <img id="zoomImg" src="" alt="" />
-      <figcaption id="zoomCaption"></figcaption>
-    </figure>
-
-    <script>
-      const GALLERY_SECTIONS = [
-        {
-          title: "BLUEPRINTS OF FLORENCE",
-          description: "2025, Cyanotype",
-          photos: [
-            { src: "duomostreetview.jpg", alt: "duomostreetview", caption: "Street view of the Duomo" },
-            { src: "florencealley.jpg", alt: "florencealley", caption: "Alley in Florence" },
-            { src: "pompeiicolumns.jpg", alt: "pompeiicolumns", caption: "The Basilica of Pompeii" }
-          ]
-        },
-              {
-          title: "TREE",
-          description: "2025, Cyanotype",
-          columns: 6,
-          photos: [
-            { src: "tree1.jpeg", alt: "tree1"},
-            { src: "tree2.jpeg", alt: "tree2"},
-            { src: "tree3.jpeg", alt: "tree3"},
-            { src: "tree4.jpeg", alt: "tree4"},
-            { src: "tree5.jpeg", alt: "tree5"},
-            { src: "tree6.jpeg", alt: "tree6"}
-          ]
-        },
-        {
-          title: "PERSPECTIVE AT SAM FOX",
-          description: "2025, B&W Pinhole Photography",
-          photos: [
-            { src: "PASF1.jpg", alt: "PASF1", caption: "Bixby Hall" },
-            { src: "PASF2.jpg", alt: "PASF2", caption: "Weil Hall" },
-            { src: "PASF3.jpg", alt: "PASF3", caption: "Kemper Art Museum" }
-          ]
-        }
-      ];
-
-      const sectionsContainer = document.getElementById("photoSections");
-      const backdrop = document.getElementById("zoomBackdrop");
-      const zoomCard = document.getElementById("zoomCard");
-      const zoomImg = document.getElementById("zoomImg");
-      const zoomCaption = document.getElementById("zoomCaption");
-
-      let activeOriginBtn = null;
-      let isOpen = false;
-      let closeTimer = null;
-
-      function buildPhotoItem(photo, variant) {
-        const item = document.createElement("figure");
-        item.className = "photo-item";
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "photo-btn";
-        btn.setAttribute("aria-label", `Enlarge ${photo.alt}`);
-
-        const img = document.createElement("img");
-        img.src = photo.src;
-        img.alt = photo.alt;
-
-        btn.appendChild(img);
-
-        const cap = document.createElement("figcaption");
-        cap.className = "photo-caption";
-        cap.textContent = photo.caption || "";
-
-        btn.addEventListener("click", () => openCentered(btn, photo));
-
-        item.append(btn, cap);
-        if (variant === "bts") {
-          item.classList.add("photo-item--bts");
-        }
-        return item;
-      }
-
-      function layoutJustifiedRow(rowEl, targetHeight) {
-        if (window.innerWidth <= 680) return;
-
-        const items = Array.from(rowEl.querySelectorAll(".photo-item"));
-        if (!items.length) return;
-
-        const gap = parseFloat(getComputedStyle(rowEl).columnGap || getComputedStyle(rowEl).gap || "16") || 16;
-        const containerWidth = rowEl.clientWidth;
-        if (!containerWidth) return;
-
-        const ratios = items.map((item) => {
-          const img = item.querySelector("img");
-          const w = img && img.naturalWidth ? img.naturalWidth : 4;
-          const h = img && img.naturalHeight ? img.naturalHeight : 3;
-          return w / h;
-        });
-
-        const totalRatio = ratios.reduce((sum, r) => sum + r, 0);
-        const availableWidth = Math.max(120, containerWidth - gap * (items.length - 1));
-        const rowHeight = Math.min(targetHeight, availableWidth / totalRatio);
-
-        items.forEach((item, i) => {
-          const width = rowHeight * ratios[i];
-          const btn = item.querySelector(".photo-btn");
-          item.style.width = `${width}px`;
-          btn.style.height = `${rowHeight}px`;
-        });
-      }
-
-      function layoutAllRows() {
-        document.querySelectorAll(".photo-row").forEach((row) => {
-          const isBts = row.classList.contains("photo-row--bts");
-          const isSix = row.dataset.cols === "6";
-          const targetHeight = isBts ? 190 : isSix ? 185 : 300;
-          layoutJustifiedRow(row, targetHeight);
-        });
-      }
-
-      function renderSections() {
-        const frag = document.createDocumentFragment();
-
-        GALLERY_SECTIONS.forEach((sec, idx) => {
-          const sectionEl = document.createElement("section");
-          sectionEl.className = "photo-section";
-
-          const headEl = document.createElement("div");
-          headEl.className = "photo-section__head";
-
-          const h2 = document.createElement("h2");
-          h2.className = "photo-section__title";
-          h2.textContent = sec.title;
-
-          const p = document.createElement("p");
-          p.className = "photo-section__desc";
-          p.textContent = sec.description;
-
-          headEl.append(h2, p);
-
-          const rowsEl = document.createElement("div");
-          rowsEl.className = "photo-rows";
-
-          const cols = 3;
-
-for (let i = 0; i < sec.photos.length; i += cols) {
-  const mainRow = document.createElement("div");
-  mainRow.className = "photo-row photo-row--3";
-  mainRow.dataset.cols = "3";
-
-  sec.photos.slice(i, i + cols).forEach((photo) => {
-    mainRow.appendChild(buildPhotoItem(photo, "main"));
-  });
-
-  rowsEl.appendChild(mainRow);
-}
-
-          if (Array.isArray(sec.btsPhotos) && sec.btsPhotos.length > 0) {
-            const btsRow = document.createElement("div");
-            btsRow.className = "photo-row photo-row--bts";
-            btsRow.setAttribute("aria-label", `${sec.title} behind the scenes`);
-            sec.btsPhotos.slice(0, 2).forEach((photo) => {
-              btsRow.appendChild(buildPhotoItem(photo, "bts"));
-            });
-            rowsEl.appendChild(btsRow);
+  <script>
+    const GALLERY_SECTIONS = [
+      {
+        title: "BLUEPRINTS OF FLORENCE",
+        description: "2025, Cyanotype",
+        photos: [
+          {
+            src: "duomostreetview.jpg",
+            alt: "duomostreetview",
+            caption: "Street view of the Duomo"
+          },
+          {
+            src: "florencealley.jpg",
+            alt: "florencealley",
+            caption: "Alley in Florence"
+          },
+          {
+            src: "pompeiicolumns.jpg",
+            alt: "pompeiicolumns",
+            caption: "The Basilica of Pompeii"
           }
+        ]
+      },
+      {
+        title: "PERSPECTIVE AT SAM FOX",
+        description: "2025, B&W Pinhole Photography",
+        photos: [
+          {
+            src: "PASF1.jpg",
+            alt: "PASF1",
+            caption: "Bixby Hall"
+          },
+          {
+            src: "PASF2.jpg",
+            alt: "PASF2",
+            caption: "Weil Hall"
+          },
+          {
+            src: "PASF3.jpg",
+            alt: "PASF3",
+            caption: "Kemper Art Museum"
+          }
+        ]
+      },
+      {
+        title: "TREE",
+        description: "2025, Cyanotype",
+        columns: 6,
+        photos: [
+          {
+            src: "tree1.jpeg",
+            alt: "tree1",
+            caption: "Caption"
+          },
+          {
+            src: "tree2.jpeg",
+            alt: "tree2",
+            caption: "Caption"
+          },
+          {
+            src: "tree3.jpeg",
+            alt: "tree3",
+            caption: "Caption"
+          },
+          {
+            src: "tree4.jpeg",
+            alt: "tree4",
+            caption: "Caption"
+          },
+          {
+            src: "tree5.jpeg",
+            alt: "tree5",
+            caption: "Caption"
+          },
+          {
+            src: "tree6.jpeg",
+            alt: "tree6",
+            caption: "Caption"
+          }
+        ]
+      }
+    ];
 
-          sectionEl.append(headEl, rowsEl);
-          frag.appendChild(sectionEl);
-        });
+    const sectionsContainer = document.getElementById("photoSections");
+    const backdrop = document.getElementById("zoomBackdrop");
+    const zoomCard = document.getElementById("zoomCard");
+    const zoomImg = document.getElementById("zoomImg");
+    const zoomCaption = document.getElementById("zoomCaption");
 
-        sectionsContainer.appendChild(frag);
+    let activeOriginBtn = null;
+    let isOpen = false;
+    let closeTimer = null;
 
-        sectionsContainer.querySelectorAll("img").forEach((img) => {
-          if (img.complete) return;
-          img.addEventListener("load", layoutAllRows, { once: true });
-          img.addEventListener("error", layoutAllRows, { once: true });
-        });
+    function buildPhotoItem(photo, variant) {
+      const item = document.createElement("figure");
+      item.className = "photo-item";
 
-        requestAnimationFrame(layoutAllRows);
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "photo-btn";
+      btn.setAttribute("aria-label", `Enlarge ${photo.alt}`);
+
+      const img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = photo.alt;
+
+      btn.appendChild(img);
+
+      const cap = document.createElement("figcaption");
+      cap.className = "photo-caption";
+      cap.textContent = photo.caption || "";
+
+      btn.addEventListener("click", () => openCentered(btn, photo));
+
+      item.append(btn, cap);
+
+      if (variant === "bts") {
+        item.classList.add("photo-item--bts");
       }
 
-      function openCentered(btn, photo) {
-        clearTimeout(closeTimer);
-        activeOriginBtn = btn;
-        isOpen = true;
+      return item;
+    }
 
-        const rect = btn.getBoundingClientRect();
-        const originImg = btn.querySelector("img");
+    function layoutJustifiedRow(rowEl, targetHeight) {
+      if (window.innerWidth <= 680) return;
 
-        zoomImg.src = originImg.currentSrc || photo.src;
-        zoomImg.alt = photo.alt;
-        zoomCaption.textContent = photo.caption || photo.alt;
+      const items = Array.from(rowEl.querySelectorAll(".photo-item"));
+      if (!items.length) return;
 
-        zoomCard.hidden = false;
-        zoomCard.style.transition = "none";
-        zoomCard.style.opacity = "0.9";
+      const gap = parseFloat(
+        getComputedStyle(rowEl).columnGap ||
+        getComputedStyle(rowEl).gap ||
+        "16"
+      ) || 16;
+
+      const containerWidth = rowEl.clientWidth;
+      if (!containerWidth) return;
+
+      const ratios = items.map((item) => {
+        const img = item.querySelector("img");
+        const w = img && img.naturalWidth ? img.naturalWidth : 4;
+        const h = img && img.naturalHeight ? img.naturalHeight : 3;
+        return w / h;
+      });
+
+      const totalRatio = ratios.reduce((sum, r) => sum + r, 0);
+
+      const availableWidth = Math.max(
+        120,
+        containerWidth - gap * (items.length - 1)
+      );
+
+      const rowHeight = Math.min(
+        targetHeight,
+        availableWidth / totalRatio
+      );
+
+      items.forEach((item, i) => {
+        const width = rowHeight * ratios[i];
+        const btn = item.querySelector(".photo-btn");
+
+        item.style.width = `${width}px`;
+        btn.style.height = `${rowHeight}px`;
+      });
+    }
+
+    function layoutAllRows() {
+      document.querySelectorAll(".photo-row").forEach((row) => {
+        const isBts = row.classList.contains("photo-row--bts");
+        const targetHeight = isBts ? 190 : 300;
+
+        layoutJustifiedRow(row, targetHeight);
+      });
+    }
+
+    function renderSections() {
+      const frag = document.createDocumentFragment();
+
+      GALLERY_SECTIONS.forEach((sec) => {
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "photo-section";
+
+        const headEl = document.createElement("div");
+        headEl.className = "photo-section__head";
+
+        const h2 = document.createElement("h2");
+        h2.className = "photo-section__title";
+        h2.textContent = sec.title;
+
+        const p = document.createElement("p");
+        p.className = "photo-section__desc";
+        p.textContent = sec.description;
+
+        headEl.append(h2, p);
+
+        const rowsEl = document.createElement("div");
+        rowsEl.className = "photo-rows";
+
+        /* Create rows containing three images each */
+        const cols = 3;
+
+        for (let i = 0; i < sec.photos.length; i += cols) {
+          const mainRow = document.createElement("div");
+
+          mainRow.className = "photo-row photo-row--3";
+          mainRow.dataset.cols = "3";
+
+          sec.photos.slice(i, i + cols).forEach((photo) => {
+            mainRow.appendChild(buildPhotoItem(photo, "main"));
+          });
+
+          rowsEl.appendChild(mainRow);
+        }
+
+        if (Array.isArray(sec.btsPhotos) && sec.btsPhotos.length > 0) {
+          const btsRow = document.createElement("div");
+
+          btsRow.className = "photo-row photo-row--bts";
+          btsRow.setAttribute(
+            "aria-label",
+            `${sec.title} behind the scenes`
+          );
+
+          sec.btsPhotos.slice(0, 2).forEach((photo) => {
+            btsRow.appendChild(buildPhotoItem(photo, "bts"));
+          });
+
+          rowsEl.appendChild(btsRow);
+        }
+
+        sectionEl.append(headEl, rowsEl);
+        frag.appendChild(sectionEl);
+      });
+
+      sectionsContainer.appendChild(frag);
+
+      sectionsContainer.querySelectorAll("img").forEach((img) => {
+        if (img.complete) return;
+
+        img.addEventListener("load", layoutAllRows, { once: true });
+        img.addEventListener("error", layoutAllRows, { once: true });
+      });
+
+      requestAnimationFrame(layoutAllRows);
+    }
+
+    function openCentered(btn, photo) {
+      clearTimeout(closeTimer);
+
+      activeOriginBtn = btn;
+      isOpen = true;
+
+      const rect = btn.getBoundingClientRect();
+      const originImg = btn.querySelector("img");
+
+      zoomImg.src = originImg.currentSrc || photo.src;
+      zoomImg.alt = photo.alt;
+      zoomCaption.textContent = photo.caption || photo.alt;
+
+      zoomCard.hidden = false;
+      zoomCard.style.transition = "none";
+      zoomCard.style.opacity = "0.9";
+      zoomCard.style.left = `${rect.left + rect.width / 2}px`;
+      zoomCard.style.top = `${rect.top + rect.height / 2}px`;
+      zoomCard.style.width = `${rect.width}px`;
+      zoomCard.style.height = `${rect.height}px`;
+      zoomCard.style.maxWidth = "none";
+      zoomCard.style.maxHeight = "none";
+
+      backdrop.classList.add("is-open");
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          if (!isOpen) return;
+
+          zoomCard.style.transition =
+            "left 0.28s cubic-bezier(0.22, 1, 0.36, 1), " +
+            "top 0.28s cubic-bezier(0.22, 1, 0.36, 1), " +
+            "width 0.28s cubic-bezier(0.22, 1, 0.36, 1), " +
+            "height 0.28s cubic-bezier(0.22, 1, 0.36, 1), " +
+            "opacity 0.2s ease";
+
+          zoomCard.style.left = "50%";
+          zoomCard.style.top = "50%";
+          zoomCard.style.width = "min(92vw, 960px)";
+          zoomCard.style.height = "min(88vh, 760px)";
+          zoomCard.style.maxWidth = "min(92vw, 1040px)";
+          zoomCard.style.maxHeight = "90vh";
+          zoomCard.style.opacity = "1";
+        });
+      });
+    }
+
+    function finishClose() {
+      if (isOpen) return;
+
+      zoomCard.hidden = true;
+      zoomCard.style.transition = "none";
+      zoomCard.style.left = "";
+      zoomCard.style.top = "";
+      zoomCard.style.width = "";
+      zoomCard.style.height = "";
+      zoomCard.style.maxWidth = "";
+      zoomCard.style.maxHeight = "";
+      zoomCard.style.opacity = "";
+
+      activeOriginBtn = null;
+    }
+
+    function closeCentered() {
+      if (zoomCard.hidden || !isOpen) return;
+
+      isOpen = false;
+      clearTimeout(closeTimer);
+
+      backdrop.classList.remove("is-open");
+
+      if (activeOriginBtn) {
+        const rect = activeOriginBtn.getBoundingClientRect();
+
+        zoomCard.style.transition =
+          "left 0.24s cubic-bezier(0.22, 1, 0.36, 1), " +
+          "top 0.24s cubic-bezier(0.22, 1, 0.36, 1), " +
+          "width 0.24s cubic-bezier(0.22, 1, 0.36, 1), " +
+          "height 0.24s cubic-bezier(0.22, 1, 0.36, 1), " +
+          "opacity 0.2s ease";
+
         zoomCard.style.left = `${rect.left + rect.width / 2}px`;
         zoomCard.style.top = `${rect.top + rect.height / 2}px`;
         zoomCard.style.width = `${rect.width}px`;
         zoomCard.style.height = `${rect.height}px`;
-        zoomCard.style.maxWidth = "none";
-        zoomCard.style.maxHeight = "none";
+        zoomCard.style.opacity = "0";
 
-        backdrop.classList.add("is-open");
-
-        requestAnimationFrame(() => {
-          requestAnimationFrame(() => {
-            if (!isOpen) return;
-            zoomCard.style.transition =
-              "left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), height 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease";
-            zoomCard.style.left = "50%";
-            zoomCard.style.top = "50%";
-            zoomCard.style.width = "min(92vw, 960px)";
-            zoomCard.style.height = "min(88vh, 760px)";
-            zoomCard.style.maxWidth = "min(92vw, 1040px)";
-            zoomCard.style.maxHeight = "90vh";
-            zoomCard.style.opacity = "1";
-          });
-        });
+        closeTimer = setTimeout(finishClose, 260);
+      } else {
+        finishClose();
       }
+    }
 
-      function finishClose() {
-        if (isOpen) return;
-        zoomCard.hidden = true;
-        zoomCard.style.transition = "none";
-        zoomCard.style.left = "";
-        zoomCard.style.top = "";
-        zoomCard.style.width = "";
-        zoomCard.style.height = "";
-        zoomCard.style.maxWidth = "";
-        zoomCard.style.maxHeight = "";
-        zoomCard.style.opacity = "";
-        activeOriginBtn = null;
-      }
+    renderSections();
 
-      function closeCentered() {
-        if (zoomCard.hidden || !isOpen) return;
-        isOpen = false;
+    window.addEventListener("resize", layoutAllRows);
+
+    backdrop.addEventListener("click", closeCentered);
+    zoomCard.addEventListener("click", closeCentered);
+
+    zoomCard.addEventListener("transitionend", (e) => {
+      if (
+        !isOpen &&
+        e.target === zoomCard &&
+        e.propertyName === "width"
+      ) {
         clearTimeout(closeTimer);
-
-        backdrop.classList.remove("is-open");
-
-        if (activeOriginBtn) {
-          const rect = activeOriginBtn.getBoundingClientRect();
-          zoomCard.style.transition =
-            "left 0.24s cubic-bezier(0.22, 1, 0.36, 1), top 0.24s cubic-bezier(0.22, 1, 0.36, 1), width 0.24s cubic-bezier(0.22, 1, 0.36, 1), height 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease";
-          zoomCard.style.left = `${rect.left + rect.width / 2}px`;
-          zoomCard.style.top = `${rect.top + rect.height / 2}px`;
-          zoomCard.style.width = `${rect.width}px`;
-          zoomCard.style.height = `${rect.height}px`;
-          zoomCard.style.opacity = "0";
-
-          closeTimer = setTimeout(finishClose, 260);
-        } else {
-          finishClose();
-        }
+        finishClose();
       }
+    });
 
-      renderSections();
-      window.addEventListener("resize", layoutAllRows);
-
-      backdrop.addEventListener("click", closeCentered);
-      zoomCard.addEventListener("click", closeCentered);
-      zoomCard.addEventListener("transitionend", (e) => {
-        if (!isOpen && e.target === zoomCard && e.propertyName === "width") {
-          clearTimeout(closeTimer);
-          finishClose();
-        }
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") closeCentered();
-      });
-    </script>
-  </body>
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeCentered();
+    });
+  </script>
+</body>
 </html>
