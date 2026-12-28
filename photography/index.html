@@ -101,18 +101,15 @@
         gap: 16px;
       }
 
+      /* Justified row: all items in a row share the exact same height with zero cropping */
       .photo-row {
-        display: grid;
+        display: flex;
+        flex-wrap: wrap;
         gap: 16px;
-      }
-
-      .photo-row--3 {
-        grid-template-columns: repeat(3, 1fr);
+        align-items: flex-start;
       }
 
       .photo-row--bts {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        max-width: 66.666%;
         gap: 12px;
       }
 
@@ -121,6 +118,7 @@
         display: flex;
         flex-direction: column;
         gap: 6px;
+        flex: 0 0 auto;
       }
 
       .photo-btn {
@@ -131,6 +129,7 @@
         cursor: zoom-in;
         display: block;
         width: 100%;
+        height: 100%;
         overflow: hidden;
       }
 
@@ -140,18 +139,10 @@
         outline: none;
       }
 
-      .photo-row--3 .photo-btn {
-        aspect-ratio: 3 / 4;
-      }
-
-      .photo-row--bts .photo-btn {
-        aspect-ratio: 4 / 3;
-      }
-
       .photo-btn img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
+        object-fit: contain;
         display: block;
       }
 
@@ -225,13 +216,21 @@
       }
 
       @media (max-width: 680px) {
-        .photo-row--3 {
-          grid-template-columns: 1fr;
+        .photo-row {
+          flex-direction: column;
         }
 
-        .photo-row--bts {
-          grid-template-columns: 1fr;
-          max-width: 100%;
+        .photo-item {
+          width: 100% !important;
+        }
+
+        .photo-btn {
+          height: auto !important;
+        }
+
+        .photo-btn img {
+          width: 100%;
+          height: auto;
         }
       }
     </style>
@@ -257,9 +256,22 @@
           title: "BLUEPRINTS OF FLORENCE",
           description: "2025, Cyanotype",
           photos: [
-            { src: "duomostreetview.jpg", alt: "duomotreetview", caption: "Street view of the Duomo" },
+            { src: "duomostreetview.jpg", alt: "duomostreetview", caption: "Street view of the Duomo" },
             { src: "florencealley.jpg", alt: "florencealley", caption: "Alley in Florence" },
             { src: "pompeiicolumns.jpg", alt: "pompeiicolumns", caption: "The Basilica of Pompeii" }
+          ]
+        },
+              {
+          title: "TREE",
+          description: "2025, Cyanotype",
+          columns: 6,
+          photos: [
+            { src: "tree1.jpeg", alt: "tree1"},
+            { src: "tree2.jpeg", alt: "tree2"},
+            { src: "tree3.jpeg", alt: "tree3"},
+            { src: "tree4.jpeg", alt: "tree4"},
+            { src: "tree5.jpeg", alt: "tree5"},
+            { src: "tree6.jpeg", alt: "tree6"}
           ]
         },
         {
@@ -269,15 +281,6 @@
             { src: "PASF1.jpg", alt: "PASF1", caption: "Bixby Hall" },
             { src: "PASF2.jpg", alt: "PASF2", caption: "Weil Hall" },
             { src: "PASF3.jpg", alt: "PASF3", caption: "Kemper Art Museum" }
-          ],
-        },
-        {
-          title: "Collection",
-          description: "Year, Medium",
-          photos: [
-            { src: "collection1.jpeg", alt: "Collection photograph 1", caption: "Caption" },
-            { src: "collection2.jpeg", alt: "Collection photograph 2", caption: "Caption" },
-            { src: "collection3.jpeg", alt: "Collection photograph 3", caption: "Caption" }
           ]
         }
       ];
@@ -320,10 +323,48 @@
         return item;
       }
 
+      function layoutJustifiedRow(rowEl, targetHeight) {
+        if (window.innerWidth <= 680) return;
+
+        const items = Array.from(rowEl.querySelectorAll(".photo-item"));
+        if (!items.length) return;
+
+        const gap = parseFloat(getComputedStyle(rowEl).columnGap || getComputedStyle(rowEl).gap || "16") || 16;
+        const containerWidth = rowEl.clientWidth;
+        if (!containerWidth) return;
+
+        const ratios = items.map((item) => {
+          const img = item.querySelector("img");
+          const w = img && img.naturalWidth ? img.naturalWidth : 4;
+          const h = img && img.naturalHeight ? img.naturalHeight : 3;
+          return w / h;
+        });
+
+        const totalRatio = ratios.reduce((sum, r) => sum + r, 0);
+        const availableWidth = Math.max(120, containerWidth - gap * (items.length - 1));
+        const rowHeight = Math.min(targetHeight, availableWidth / totalRatio);
+
+        items.forEach((item, i) => {
+          const width = rowHeight * ratios[i];
+          const btn = item.querySelector(".photo-btn");
+          item.style.width = `${width}px`;
+          btn.style.height = `${rowHeight}px`;
+        });
+      }
+
+      function layoutAllRows() {
+        document.querySelectorAll(".photo-row").forEach((row) => {
+          const isBts = row.classList.contains("photo-row--bts");
+          const isSix = row.dataset.cols === "6";
+          const targetHeight = isBts ? 190 : isSix ? 185 : 300;
+          layoutJustifiedRow(row, targetHeight);
+        });
+      }
+
       function renderSections() {
         const frag = document.createDocumentFragment();
 
-        GALLERY_SECTIONS.forEach((sec) => {
+        GALLERY_SECTIONS.forEach((sec, idx) => {
           const sectionEl = document.createElement("section");
           sectionEl.className = "photo-section";
 
@@ -343,12 +384,19 @@
           const rowsEl = document.createElement("div");
           rowsEl.className = "photo-rows";
 
-          const mainRow = document.createElement("div");
-          mainRow.className = "photo-row photo-row--3";
-          sec.photos.slice(0, 3).forEach((photo) => {
-            mainRow.appendChild(buildPhotoItem(photo, "main"));
-          });
-          rowsEl.appendChild(mainRow);
+          const cols = 3;
+
+for (let i = 0; i < sec.photos.length; i += cols) {
+  const mainRow = document.createElement("div");
+  mainRow.className = "photo-row photo-row--3";
+  mainRow.dataset.cols = "3";
+
+  sec.photos.slice(i, i + cols).forEach((photo) => {
+    mainRow.appendChild(buildPhotoItem(photo, "main"));
+  });
+
+  rowsEl.appendChild(mainRow);
+}
 
           if (Array.isArray(sec.btsPhotos) && sec.btsPhotos.length > 0) {
             const btsRow = document.createElement("div");
@@ -365,6 +413,14 @@
         });
 
         sectionsContainer.appendChild(frag);
+
+        sectionsContainer.querySelectorAll("img").forEach((img) => {
+          if (img.complete) return;
+          img.addEventListener("load", layoutAllRows, { once: true });
+          img.addEventListener("error", layoutAllRows, { once: true });
+        });
+
+        requestAnimationFrame(layoutAllRows);
       }
 
       function openCentered(btn, photo) {
@@ -445,6 +501,7 @@
       }
 
       renderSections();
+      window.addEventListener("resize", layoutAllRows);
 
       backdrop.addEventListener("click", closeCentered);
       zoomCard.addEventListener("click", closeCentered);
